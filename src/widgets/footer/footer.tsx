@@ -37,7 +37,7 @@ export const Footer = () => {
         </div>
         <div className="mx-3.5 flex flex-col gap-6">
           <div className="flex w-full gap-4 items-center">
-            <Image width={40} height={40} src="./18+.svg" alt="Vk" />
+            <Image width={40} height={40} src="./18+.svg" alt="18+" />
             <div className="flex flex-col">
               <span>Сайт для совершеннолетней аудитории</span>
               <span>
@@ -47,7 +47,7 @@ export const Footer = () => {
           </div>
           {/**/}
           <div className="flex w-full gap-4 items-center">
-            <Image width={40} height={40} src="./no-sex.svg" alt="Vk" />
+            <Image width={40} height={40} src="./no-sex.svg" alt="No Sex" />
             <div className="flex flex-col">
               <span>
                 Сайт не содержит информации, нарушающей законодательство РФ.

@@ -1,33 +1,3 @@
-// import { cn } from "@/shared/lib/utils";
-// import { TopBar } from "./top-bar";
-
-// import { Burger } from "./burger";
-// import { Logo } from "./logo";
-// import { CitySelect } from "./city-select";
-// import { SearchBlock } from "./serch-block";
-
-// interface HeaderProps {
-//   className?: string;
-// }
-
-// export const Header: React.FC<HeaderProps> = ({ className }) => {
-//   return (
-//     <header className={cn("", className)}>
-//       <TopBar />
-//       <div className="bg-background text-white py-2.5">
-//         <div className="mx-3.5 flex flex-col">
-//           <div className="flex justify-between items-center">
-//             <Burger />
-//             <Logo />
-//             <CitySelect />
-//           </div>
-//           <SearchBlock />
-//         </div>
-//       </div>
-//     </header>
-//   );
-// };
-
 "use client";
 
 import { cn } from "@/shared/lib/utils";
@@ -37,6 +7,13 @@ import { Logo } from "./logo";
 import { CitySelect } from "./city-select";
 import { SearchBlock } from "./serch-block";
 import { useEffect, useState } from "react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/shared/ui/sheet";
+import { MenuSidebar } from "@/widgets/menu-sidebar";
 
 interface HeaderProps {
   className?: string;
@@ -65,6 +42,8 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScroll]);
 
+  const [open, setOpen] = useState(false);
+
   return (
     <header
       className={cn(
@@ -74,16 +53,30 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
       )}
     >
       <TopBar />
-      <div className="bg-background text-white py-2.5">
-        <div className="mx-3.5 flex flex-col">
-          <div className="flex justify-between items-center">
-            <Burger />
-            <Logo />
-            <CitySelect />
+
+      {/* ✅ Меню */}
+      <Sheet open={open} onOpenChange={setOpen}>
+        <div className="bg-background text-white py-2.5">
+          <div className="mx-3.5 flex flex-col">
+            <div className="flex justify-between items-center">
+              <Burger onClick={() => setOpen(true)} />
+              <Logo />
+              <CitySelect />
+            </div>
+            <SearchBlock />
           </div>
-          <SearchBlock />
         </div>
-      </div>
+
+        <SheetContent
+          side="left"
+          className="w-[370px] p-0 bg-[#272727] text-white"
+        >
+          <SheetHeader className="sr-only">
+            <SheetTitle>Меню</SheetTitle>
+          </SheetHeader>
+          <MenuSidebar />
+        </SheetContent>
+      </Sheet>
     </header>
   );
 };

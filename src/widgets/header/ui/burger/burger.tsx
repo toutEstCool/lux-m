@@ -1,9 +1,9 @@
 import { Menu } from "lucide-react";
 
-export const Burger: React.FC = () => {
+export const Burger = ({ onClick }: { onClick: () => void }) => {
   return (
-    <div>
+    <button onClick={onClick} className="p-1 active:scale-95 transition">
       <Menu size={30} />
-    </div>
+    </button>
   );
 };
