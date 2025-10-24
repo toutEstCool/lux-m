@@ -54,7 +54,6 @@ export const Header: React.FC<HeaderProps> = ({ className }) => {
     >
       <TopBar />
 
-      {/* ✅ Меню */}
       <Sheet open={open} onOpenChange={setOpen}>
         <div className="bg-background text-white py-2.5">
           <div className="mx-3.5 flex flex-col">
