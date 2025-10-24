@@ -2,14 +2,21 @@ import Image from "next/image";
 import { MessageCircle } from "lucide-react";
 import { Play } from "lucide-react";
 
+interface Story {
+  img: string;
+  videoUrl?: string;
+  duration?: number;
+}
+
 interface ModelData {
   id: number;
   name: string;
   type: string;
   profilePhoto: string;
-  img: string;
+  img?: string;
   comments: number;
   time: string;
+  stories?: Story[];
 }
 
 interface TrendVideoBlockProps {
@@ -19,10 +26,12 @@ interface TrendVideoBlockProps {
 export const TrendVideoBlock: React.FC<TrendVideoBlockProps> = ({ video }) => {
   const { name, type, profilePhoto, img, comments, time } = video;
 
+  const bgImg = video.stories?.[0]?.img || video.img;
+
   return (
     <div className="relative w-[165px] h-[290px]">
       {/* Фоновая картинка */}
-      <Image src={img} alt="background" fill className="object-cover" />
+      <Image src={bgImg || ""} alt="background" fill className="object-cover" />
 
       {/* Текст поверх картинки */}
       <div className="absolute top-1.5 left-1.5 text-white font-bold text-center">

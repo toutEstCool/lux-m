@@ -21,7 +21,7 @@ export const CitySelect: React.FC = () => {
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
-        <button className="flex items-center justify-between gap-2 font-black text-[14px] w-full max-w-[80px]">
+        <button className="flex items-center justify-between gap-2 font-black text-[14px] w-full max-w-20">
           <span className="truncate">{selectedCity}</span>
           <ChevronDown size={20} />
         </button>
